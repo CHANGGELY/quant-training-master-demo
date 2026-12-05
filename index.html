@@ -5,10 +5,103 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>量化培训大师 Web Demo</title>
     <link rel="icon" href="./assets/icon-54IiTOK4.ico" />
-    <link rel="stylesheet" href="./assets/index-WgsaLBhE.css?v=202605061020" />
+    <!-- 主 CSS 649 KB，改成异步加载：不再阻塞首屏，骨架立即可见 -->
+    <link rel="preload" as="style" href="./assets/index-WgsaLBhE.css?v=202605061020" />
+    <link rel="stylesheet" href="./assets/index-WgsaLBhE.css?v=202605061020" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="./assets/index-WgsaLBhE.css?v=202605061020" /></noscript>
+    <!-- 首屏骨架：主包 5MB，下载期间先渲染结构，避免白屏 -->
+    <style>
+      html, body { margin: 0; background: #0b0e14; }
+      .qt-boot {
+        position: fixed; inset: 0; display: flex;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: #e6e8ee; background: #0b0e14;
+      }
+      .qt-boot-side {
+        width: 208px; flex: none; padding: 20px 16px;
+        background: #11141b; border-right: 1px solid #1c2029;
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      .qt-boot-logo {
+        width: 34px; height: 34px; border-radius: 9px; margin-bottom: 12px;
+        background: linear-gradient(135deg, #2f6bff, #6a4cff);
+        color: #fff; font-size: 13px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .qt-boot-bar {
+        height: 10px; border-radius: 5px; background: #1e232d;
+        position: relative; overflow: hidden;
+      }
+      .qt-boot-pill { height: 28px; width: 120px; border-radius: 14px; background: #1e232d; }
+      .qt-boot-main { flex: 1; padding: 22px 26px; display: flex; flex-direction: column; gap: 18px; }
+      .qt-boot-head { display: flex; align-items: center; justify-content: space-between; }
+      .qt-boot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .qt-boot-card {
+        height: 148px; border-radius: 14px; background: #141821;
+        border: 1px solid #1e232d; position: relative; overflow: hidden;
+      }
+      .qt-boot-bar::after, .qt-boot-card::after, .qt-boot-pill::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.045), transparent);
+        transform: translateX(-100%); animation: qt-shimmer 1.4s infinite;
+      }
+      .qt-boot-pill { position: relative; overflow: hidden; }
+      @keyframes qt-shimmer { 100% { transform: translateX(100%); } }
+      .qt-boot-hint {
+        margin-top: auto; display: flex; align-items: center; gap: 10px;
+        color: #7b8496; font-size: 13px;
+      }
+      .qt-boot-spin {
+        width: 14px; height: 14px; border-radius: 50%;
+        border: 2px solid #2a3240; border-top-color: #4c7dff;
+        animation: qt-spin .8s linear infinite;
+      }
+      @keyframes qt-spin { to { transform: rotate(360deg); } }
+      @media (max-width: 720px) {
+        .qt-boot-side { display: none; }
+        .qt-boot-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .qt-boot-bar::after, .qt-boot-card::after, .qt-boot-pill::after { animation: none; }
+        .qt-boot-spin { animation: none; }
+      }
+    </style>
     <script type="module" src="./assets/index-C4oeOSVW.js?v=202605061020"></script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div class="qt-boot">
+      <aside class="qt-boot-side">
+        <div class="qt-boot-logo">QT</div>
+        <div class="qt-boot-bar" style="width: 78%"></div>
+        <div class="qt-boot-bar" style="width: 62%"></div>
+        <div class="qt-boot-bar" style="width: 70%"></div>
+        <div class="qt-boot-bar" style="width: 55%"></div>
+        <div class="qt-boot-bar" style="width: 66%"></div>
+      </aside>
+      <main class="qt-boot-main">
+        <div class="qt-boot-head">
+          <div class="qt-boot-bar" style="width: 180px"></div>
+          <div class="qt-boot-pill"></div>
+        </div>
+        <div class="qt-boot-grid">
+          <div class="qt-boot-card"></div>
+          <div class="qt-boot-card"></div>
+          <div class="qt-boot-card"></div>
+        </div>
+        <div class="qt-boot-card" style="height: 210px"></div>
+        <div class="qt-boot-hint">
+          <span class="qt-boot-spin"></span>
+          <span id="qt-boot-text">正在加载客户端…</span>
+        </div>
+      </main>
+    </div></div>
+    <noscript>量化培训大师 Web Demo 需要启用 JavaScript。</noscript>
+    <script>
+      // 慢网兜底：15 秒后仍停在骨架，就把真实原因说清楚，别让人对着转圈猜
+      setTimeout(function () {
+        var t = document.getElementById('qt-boot-text');
+        if (t) t.textContent = '网络较慢，仍在下载首屏资源（约 5 MB），请稍候…';
+      }, 15000);
+    </script>
   </body>
 </html>
