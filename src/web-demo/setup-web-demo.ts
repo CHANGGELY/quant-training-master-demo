@@ -99,6 +99,8 @@ const notifyDesktopOnly = (message = DESKTOP_ONLY_MESSAGE) => {
 	host.style.position = "fixed"
 	host.style.inset = "0"
 	host.style.zIndex = "9999"
+	// Radix Dialog 打开时 body 会被设为 pointer-events:none，这里显式恢复，否则弹窗按钮点不动
+	host.style.pointerEvents = "auto"
 	host.style.display = "flex"
 	host.style.alignItems = "center"
 	host.style.justifyContent = "center"
