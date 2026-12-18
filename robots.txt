@@ -1,0 +1,8 @@
+# dogcanlearn.com — 量化培训大师 Web Demo
+# 这张表只做一件事：明确告诉所有搜索引擎机器人「首页可抓」。
+# Simafri 免费 VPS 的条款要求首页对搜索引擎机器人保持开放（无 robots 拦截、无 noindex/nofollow），
+# 所以这里刻意不写任何 Disallow。
+# 不写 Sitemap：本站是 hash 路由的单页应用，可索引地址只有首页一个，列 sitemap 没有意义。
+
+User-agent: *
+Allow: /

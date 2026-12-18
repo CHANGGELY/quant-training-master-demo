@@ -34,6 +34,7 @@ jobs:
           cp -R assets _site/assets
           cp -R web-demo _site/web-demo
           cp src/web-demo/index.html _site/src/web-demo/index.html
+          cp robots.txt _site/robots.txt
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
