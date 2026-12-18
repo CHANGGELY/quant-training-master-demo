@@ -65,6 +65,13 @@
         .qt-boot-bar::after, .qt-boot-card::after, .qt-boot-pill::after { animation: none; }
         .qt-boot-spin { animation: none; }
       }
+      /* Simafri 免费 VPS 要求：首页 HTML 里必须带这条外链，删了机器会被停 */
+      .qt-hosted {
+        padding: 16px 12px; text-align: center; font-size: 13px;
+        background: #0b0e14; color: #7b8496;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .qt-hosted a { color: #9db4e0; }
     </style>
     <script type="module" src="./assets/index-C4oeOSVW.js?v=2026121701"></script>
   </head>
@@ -95,6 +102,12 @@
         </div>
       </main>
     </div></div>
+    <!-- Simafri 免费 VPS 要求的外链：必须留在服务端返回的 HTML 里（不能 JS 注入），7 天内挂上 -->
+    <footer class="qt-hosted">
+      <a href="https://simafri.com/" rel="sponsored">Hosted by Simafri</a>
+      <span aria-hidden="true"> · </span>
+      <a rel="me sponsored" href="https://markleex.com/@dogcanlearn"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:-.125em" aria-hidden="true" focusable="false"><mask id="markleex-mark"><rect width="24" height="24" rx="5.5" fill="#fff"/><path transform="translate(2.63 2.63) scale(.781) translate(-1 1)" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" d="M11.98 12A1 1 0 0 1 9.98 12A3.04 3.04 0 0 1 16.06 12A5.08 5.08 0 0 1 5.9 12A7.12 7.12 0 0 1 20.14 12"/></mask><rect width="24" height="24" rx="5.5" mask="url(#markleex-mark)"/></svg> 量化培训大师 - Markleex</a>
+    </footer>
     <noscript>量化培训大师 Web Demo 需要启用 JavaScript。</noscript>
     <script>
       // 慢网兜底：15 秒后仍停在骨架，就把真实原因说清楚，别让人对着转圈猜
